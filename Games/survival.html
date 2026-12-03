@@ -1,0 +1,101 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Survival Arena | Ultimate Arcade</title>
+  <link rel="stylesheet" href="./survival.css">
+  <script type="module" src="./survival.js"></script>
+</head>
+<body>
+  <div id="game"></div>
+  <div class="vignette"></div>
+
+  <header class="topbar">
+    <a class="brand" href="../index.html">
+      <span class="brand-mark">U</span>
+      <span>ULTIMATE <b>ARCADE</b></span>
+    </a>
+    <div class="world-tag">WORLD 01 / SURVIVAL ARENA</div>
+    <button id="shopButton" class="top-button">✦ SHOP</button>
+  </header>
+
+  <main>
+    <section class="hud">
+      <div class="hud-card">
+        <small>HEALTH</small>
+        <div id="hearts" class="hearts">♥ ♥ ♥</div>
+      </div>
+      <div class="hud-card">
+        <small>COINS</small>
+        <div class="hud-value">◈ <span id="coins">0</span></div>
+      </div>
+      <div class="hud-card">
+        <small>GEAR</small>
+        <div id="gear" class="hud-value">NONE</div>
+      </div>
+      <div class="hud-card">
+        <small>BOOST</small>
+        <div id="boost" class="hud-value">READY</div>
+      </div>
+    </section>
+
+    <section class="mission">
+      <div class="mission-label">YOUR MISSION</div>
+      <div>Explore the island. Collect coins. Stay alive.</div>
+    </section>
+
+    <section id="shopPanel" class="panel hidden">
+      <button class="close-button" id="closeShop">✕</button>
+      <p class="eyebrow">ISLAND TRADING POST</p>
+      <h2>GEAR SHOP</h2>
+      <p class="shop-coins">YOUR COINS: ◈ <span id="shopCoins">0</span></p>
+      <div class="shop-items">
+        <button class="shop-item" data-item="shield">
+          <span>🛡️</span><b>Bubble Shield</b><small>Blocks one enemy touch</small><strong>5 COINS</strong>
+        </button>
+        <button class="shop-item" data-item="axe">
+          <span>🪓</span><b>Woodland Axe</b><small>Knocks nearby enemies back</small><strong>10 COINS</strong>
+        </button>
+        <button class="shop-item" data-item="boomerang">
+          <span>🪃</span><b>Star Boomerang</b><small>Knocks back nearby enemies</small><strong>15 COINS</strong>
+        </button>
+        <button class="shop-item" data-item="staff">
+          <span>✨</span><b>Glow Staff</b><small>Long-range energy pulse</small><strong>20 COINS</strong>
+        </button>
+        <button class="shop-item" data-item="armour">
+          <span>🐚</span><b>Shell Armour</b><small>Adds one bonus heart</small><strong>25 COINS</strong>
+        </button>
+      </div>
+      <p class="shop-note">Press SPACE to use your equipped gear.</p>
+    </section>
+
+    <section id="gameOver" class="panel game-over hidden">
+      <p class="eyebrow">EXPEDITION COMPLETE</p>
+      <h2>GAME OVER</h2>
+      <p>The island adventure has ended.</p>
+      <p class="final-score">COINS COLLECTED: <span id="finalCoins">0</span></p>
+      <button id="restartButton" class="main-button">PLAY AGAIN</button>
+      <a href="../index.html" class="back-link">RETURN TO LOBBY</a>
+    </section>
+  </main>
+
+  <div id="toast" class="toast"></div>
+
+  <div class="controls-help">
+    <span>W A S D / ARROWS — MOVE</span>
+    <span>SHIFT — SPRINT</span>
+    <span>SPACE — USE GEAR</span>
+  </div>
+
+  <div class="mobile-controls">
+    <button data-move="up">▲</button>
+    <div>
+      <button data-move="left">◀</button>
+      <button data-move="down">▼</button>
+      <button data-move="right">▶</button>
+    </div>
+  </div>
+</body>
+</html>

@@ -1,0 +1,110 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Treasure Hunter | Ultimate Arcade</title>
+  <link rel="stylesheet" href="treasure.css">
+</head>
+<body>
+  <div id="game">
+    <div id="hud">
+      <div class="hud-top">
+        <a class="back-button" href="../index.html">← LOBBY</a>
+        <div class="game-title">TREASURE HUNTER</div>
+        <div class="money-box">💰 <span id="money">0</span> MONEY</div>
+      </div>
+
+      <div class="hud-bottom">
+        <div class="objective">
+          <span class="small-label">YOUR OBJECTIVE</span>
+          <strong id="objective">Collect 500 Money!</strong>
+          <div class="progress-track">
+            <div id="progress"></div>
+          </div>
+        </div>
+
+        <div class="chest-timer">
+          <span class="small-label">NEXT TREASURE CHEST</span>
+          <strong id="timer">01:00</strong>
+        </div>
+      </div>
+    </div>
+
+    <div id="message">Explore the island and collect treasure!</div>
+
+    <div id="interaction">
+      <span id="interaction-text">Press E to collect</span>
+    </div>
+
+    <div id="dig-panel" class="hidden">
+      <h2>THE DIAMOND HUNT</h2>
+      <p>One of these four circles hides the legendary diamond!</p>
+      <p>Choose carefully. You have <strong id="attempts">2</strong> attempts.</p>
+      <div id="dig-buttons">
+        <button data-spot="0">DIG 1</button>
+        <button data-spot="1">DIG 2</button>
+        <button data-spot="2">DIG 3</button>
+        <button data-spot="3">DIG 4</button>
+      </div>
+      <div id="dig-result"></div>
+    </div>
+
+    <div id="character-screen" class="screen">
+      <div class="screen-card">
+        <p class="eyebrow">ULTIMATE ARCADE PRESENTS</p>
+        <h1>TREASURE HUNTER</h1>
+        <p class="subtitle">Choose your explorer</p>
+
+        <div class="character-options">
+          <button class="character-choice" data-character="Steve">
+            <span class="character-icon">🧑🏻</span>
+            <strong>STEVE</strong>
+          </button>
+          <button class="character-choice" data-character="Bob">
+            <span class="character-icon">🧑🏽</span>
+            <strong>BOB</strong>
+          </button>
+          <button class="character-choice" data-character="Mia">
+            <span class="character-icon">👩🏻</span>
+            <strong>MIA</strong>
+          </button>
+        </div>
+
+        <div class="custom-character">
+          <label for="custom-name">OR CREATE YOUR OWN CHARACTER</label>
+          <input id="custom-name" maxlength="16" placeholder="Enter your character name">
+          <button id="create-character">CREATE EXPLORER</button>
+        </div>
+      </div>
+    </div>
+
+    <div id="end-screen" class="screen hidden">
+      <div class="screen-card">
+        <p class="eyebrow">TREASURE HUNTER</p>
+        <h1 id="end-title">DIAMOND FOUND!</h1>
+        <p id="end-description">You discovered the legendary diamond!</p>
+        <button id="restart">PLAY AGAIN</button>
+        <a class="menu-link" href="../index.html">Return to Lobby</a>
+      </div>
+    </div>
+
+    <div id="mobile-controls">
+      <div class="mobile-pad">
+        <button data-move="forward">▲</button>
+        <div>
+          <button data-move="left">◀</button>
+          <button data-move="backward">▼</button>
+          <button data-move="right">▶</button>
+        </div>
+      </div>
+      <button id="mobile-interact">E</button>
+    </div>
+
+    <div id="loading">LOADING ISLAND...</div>
+  </div>
+
+  <script type="module" src="treasure.js"></script>
+</body>
+</html>

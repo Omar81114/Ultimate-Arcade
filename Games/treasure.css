@@ -1,0 +1,412 @@
+
+* {
+  box-sizing: border-box;
+  margin: 0;
+  padding: 0;
+}
+
+body {
+  overflow: hidden;
+  background: #061a1b;
+  color: white;
+  font-family: Arial, sans-serif;
+}
+
+#game {
+  width: 100vw;
+  height: 100vh;
+  position: relative;
+}
+
+canvas {
+  display: block;
+}
+
+#hud {
+  position: absolute;
+  inset: 0 0 auto;
+  z-index: 5;
+  padding: 20px 28px;
+  pointer-events: none;
+}
+
+.hud-top {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 12px;
+}
+
+.game-title {
+  font-size: 22px;
+  font-weight: 900;
+  letter-spacing: 4px;
+  text-shadow: 0 0 15px #35d8c0;
+}
+
+.back-button,
+.money-box {
+  color: white;
+  text-decoration: none;
+  background: #082e32dd;
+  border: 1px solid #38b9a9;
+  border-radius: 12px;
+  padding: 12px 16px;
+  font-weight: bold;
+  pointer-events: auto;
+}
+
+.money-box {
+  color: #ffe28a;
+}
+
+.hud-bottom {
+  display: flex;
+  justify-content: space-between;
+  align-items: end;
+  margin-top: 18px;
+}
+
+.objective,
+.chest-timer {
+  background: #061f22dd;
+  border: 1px solid #247e79;
+  border-radius: 12px;
+  padding: 12px 16px;
+  min-width: 190px;
+}
+
+.small-label {
+  display: block;
+  color: #8ddbd0;
+  font-size: 10px;
+  letter-spacing: 2px;
+  margin-bottom: 7px;
+}
+
+.objective strong,
+.chest-timer strong {
+  font-size: 17px;
+}
+
+.progress-track {
+  height: 7px;
+  background: #183c3e;
+  border-radius: 10px;
+  margin-top: 10px;
+  overflow: hidden;
+}
+
+#progress {
+  height: 100%;
+  width: 0%;
+  background: linear-gradient(90deg, #20c9a8, #f5d36c);
+  transition: width .25s;
+}
+
+#message {
+  position: absolute;
+  z-index: 6;
+  bottom: 30px;
+  left: 50%;
+  transform: translateX(-50%);
+  background: #061f22e8;
+  border: 1px solid #3ac5b3;
+  padding: 12px 22px;
+  border-radius: 12px;
+  text-align: center;
+  min-width: 220px;
+  max-width: 85%;
+  font-weight: bold;
+  pointer-events: none;
+}
+
+#interaction {
+  display: none;
+  position: absolute;
+  z-index: 7;
+  bottom: 95px;
+  left: 50%;
+  transform: translateX(-50%);
+  background: #f1d47a;
+  color: #162421;
+  border-radius: 9px;
+  padding: 12px 20px;
+  font-weight: 900;
+}
+
+#dig-panel {
+  position: absolute;
+  z-index: 10;
+  left: 50%;
+  top: 50%;
+  transform: translate(-50%, -50%);
+  width: min(440px, 92vw);
+  padding: 25px;
+  border-radius: 18px;
+  background: #082b2df5;
+  border: 1px solid #48d8c4;
+  box-shadow: 0 0 40px #000b;
+  text-align: center;
+}
+
+#dig-panel h2 {
+  color: #f4d67b;
+  letter-spacing: 2px;
+  margin-bottom: 12px;
+}
+
+#dig-panel p {
+  color: #c5e8e2;
+  line-height: 1.5;
+  margin: 8px 0;
+}
+
+#dig-buttons {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 10px;
+  margin-top: 18px;
+}
+
+#dig-buttons button,
+#restart,
+#create-character {
+  border: 0;
+  background: linear-gradient(135deg, #20a994, #126b70);
+  color: white;
+  font-weight: 900;
+  border-radius: 10px;
+  padding: 13px;
+  cursor: pointer;
+}
+
+#dig-buttons button:disabled {
+  opacity: .45;
+  cursor: not-allowed;
+}
+
+#dig-result {
+  margin-top: 15px;
+  min-height: 25px;
+  color: #ffe28a;
+  font-weight: bold;
+}
+
+.screen {
+  position: absolute;
+  inset: 0;
+  z-index: 20;
+  display: grid;
+  place-items: center;
+  padding: 20px;
+  background: #031416d9;
+  backdrop-filter: blur(9px);
+}
+
+.screen-card {
+  width: min(620px, 95vw);
+  text-align: center;
+  background: linear-gradient(145deg, #103c3d, #071d25);
+  border: 1px solid #3db8a9;
+  border-radius: 22px;
+  padding: 35px 25px;
+  box-shadow: 0 20px 80px #0009;
+}
+
+.eyebrow {
+  color: #8ee6d4;
+  letter-spacing: 4px;
+  font-size: 11px;
+  margin-bottom: 12px;
+}
+
+.screen-card h1 {
+  font-size: clamp(28px, 6vw, 46px);
+  letter-spacing: 3px;
+  color: #f4d67b;
+  text-shadow: 0 0 20px #d2a84b55;
+}
+
+.subtitle {
+  margin: 12px 0 25px;
+  color: #c2e5df;
+}
+
+.character-options {
+  display: flex;
+  justify-content: center;
+  gap: 12px;
+}
+
+.character-choice {
+  display: flex;
+  flex-direction: column;
+  gap: 9px;
+  align-items: center;
+  width: 115px;
+  padding: 17px 8px;
+  border-radius: 14px;
+  border: 1px solid #3a9188;
+  background: #0c3034;
+  color: white;
+  cursor: pointer;
+}
+
+.character-choice:hover {
+  background: #17635e;
+  transform: translateY(-3px);
+}
+
+.character-icon {
+  font-size: 36px;
+}
+
+.custom-character {
+  margin-top: 28px;
+  display: grid;
+  gap: 11px;
+}
+
+.custom-character label {
+  color: #8ee6d4;
+  font-size: 11px;
+  letter-spacing: 2px;
+}
+
+.custom-character input {
+  width: 100%;
+  border: 1px solid #438d85;
+  border-radius: 9px;
+  padding: 13px;
+  background: #061d22;
+  color: white;
+  outline: none;
+}
+
+#restart {
+  margin-top: 22px;
+  width: 100%;
+  font-size: 15px;
+}
+
+.menu-link {
+  display: block;
+  color: #9ce4d7;
+  margin-top: 18px;
+  text-decoration: none;
+}
+
+.hidden {
+  display: none !important;
+}
+
+#loading {
+  position: absolute;
+  inset: 0;
+  z-index: 15;
+  display: grid;
+  place-items: center;
+  background: #061a1b;
+  color: #f4d67b;
+  font-weight: 900;
+  letter-spacing: 4px;
+}
+
+#mobile-controls {
+  display: none;
+  position: absolute;
+  bottom: 95px;
+  left: 18px;
+  right: 18px;
+  z-index: 8;
+  justify-content: space-between;
+  align-items: end;
+  pointer-events: none;
+}
+
+.mobile-pad,
+#mobile-interact {
+  pointer-events: auto;
+}
+
+.mobile-pad button,
+#mobile-interact {
+  width: 46px;
+  height: 46px;
+  border: 1px solid #64c9ba;
+  border-radius: 12px;
+  background: #082e32dd;
+  color: white;
+  font-weight: 900;
+  font-size: 18px;
+  touch-action: none;
+}
+
+.mobile-pad {
+  display: grid;
+  justify-items: center;
+  gap: 4px;
+}
+
+.mobile-pad div {
+  display: flex;
+  gap: 4px;
+}
+
+#mobile-interact {
+  width: 62px;
+  height: 62px;
+  border-radius: 50%;
+  background: #c49b43;
+}
+
+@media (max-width: 700px) {
+  #hud {
+    padding: 12px;
+  }
+
+  .game-title {
+    font-size: 13px;
+    letter-spacing: 1px;
+  }
+
+  .back-button,
+  .money-box {
+    padding: 9px;
+    font-size: 11px;
+  }
+
+  .hud-bottom {
+    margin-top: 10px;
+  }
+
+  .objective,
+  .chest-timer {
+    min-width: 0;
+    padding: 9px;
+  }
+
+  .objective strong,
+  .chest-timer strong {
+    font-size: 13px;
+  }
+
+  .small-label {
+    font-size: 8px;
+    letter-spacing: 1px;
+  }
+
+  #mobile-controls {
+    display: flex;
+  }
+
+  #message {
+    bottom: 20px;
+    font-size: 12px;
+  }
+
+  .character-choice {
+    width: 31%;
+  }
+}

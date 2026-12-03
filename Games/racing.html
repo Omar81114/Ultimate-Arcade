@@ -1,0 +1,125 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Endless Race | Ultimate Arcade</title>
+  <link rel="stylesheet" href="racing.css">
+</head>
+<body>
+  <div id="game">
+    <div id="hud">
+      <div class="topbar">
+        <a href="../index.html" class="back">← LOBBY</a>
+        <h1>ULTIMATE RACING</h1>
+        <div id="position">POSITION 1/4</div>
+      </div>
+
+      <div class="race-info">
+        <div class="info-card"><span>TRACK</span><strong id="track-name">Island Circuit</strong></div>
+        <div class="info-card"><span>LAP</span><strong id="lap">1 / 3</strong></div>
+        <div class="info-card"><span>TIME</span><strong id="time">00:00.0</strong></div>
+        <div class="info-card"><span>SPEED</span><strong><span id="speed">0</span> KM/H</strong></div>
+      </div>
+
+      <div class="speed-track"><div id="speed-fill"></div></div>
+    </div>
+
+    <aside id="race-tools" aria-label="Race information">
+      <section class="race-panel leaderboard-panel">
+        <div class="panel-heading">
+          <span>LIVE LEADERBOARD</span>
+          <small id="leaderboard-status">GRID</small>
+        </div>
+        <ol id="leaderboard-list">
+          <li class="leader-row player-row">
+            <span class="rank">1</span>
+            <span class="car-swatch player-swatch"></span>
+            <span class="driver-name">YOU</span>
+            <span class="driver-progress">LAP 1</span>
+          </li>
+          <li class="leader-row">
+            <span class="rank">2</span>
+            <span class="car-swatch red-swatch"></span>
+            <span class="driver-name">RIVAL 1</span>
+            <span class="driver-progress">LAP 1</span>
+          </li>
+          <li class="leader-row">
+            <span class="rank">3</span>
+            <span class="car-swatch yellow-swatch"></span>
+            <span class="driver-name">RIVAL 2</span>
+            <span class="driver-progress">LAP 1</span>
+          </li>
+          <li class="leader-row">
+            <span class="rank">4</span>
+            <span class="car-swatch purple-swatch"></span>
+            <span class="driver-name">RIVAL 3</span>
+            <span class="driver-progress">LAP 1</span>
+          </li>
+        </ol>
+      </section>
+
+      <section class="race-panel map-panel">
+        <div class="panel-heading">
+          <span>TRACK MAP</span>
+          <small>LIVE</small>
+        </div>
+        <svg id="track-map" viewBox="0 0 240 170"
+             role="img" aria-label="Live map showing the cars on the circuit">
+          <path id="map-road-edge" d="" />
+          <path id="map-road" d="" />
+          <g id="map-car-markers"></g>
+        </svg>
+        <div class="map-legend">
+          <span><i class="legend-dot player-swatch"></i>You</span>
+          <span><i class="legend-dot red-swatch"></i>Rival</span>
+        </div>
+      </section>
+    </aside>
+
+    <div id="message"></div>
+
+    <div id="track-screen" class="screen">
+      <div class="menu-card">
+        <p class="eyebrow">ULTIMATE ARCADE CHAMPIONSHIP</p>
+        <h2>CHOOSE YOUR TRACK</h2>
+        <p class="subtitle">
+          Win each race within the target time to unlock the next circuit.
+        </p>
+        <div id="track-list"></div>
+        <button id="start-button" class="start-button">START RACE</button>
+      </div>
+    </div>
+
+    <div id="countdown-screen" class="countdown hidden">
+      <span id="countdown-number">3</span>
+    </div>
+
+    <div id="finish-screen" class="screen hidden">
+      <div class="menu-card">
+        <p class="eyebrow">RACE COMPLETE</p>
+        <h2 id="finish-title">RACE COMPLETE!</h2>
+        <p id="finish-description"></p>
+        <p id="unlock-message"></p>
+        <button id="continue-button">CONTINUE</button>
+        <button id="retry-button" class="secondary">RETRY RACE</button>
+        <button id="tracks-button" class="secondary">TRACK SELECT</button>
+      </div>
+    </div>
+
+    <div id="mobile-controls">
+      <div class="steering">
+        <button data-key="a" aria-label="Steer left">◀</button>
+        <button data-key="d" aria-label="Steer right">▶</button>
+      </div>
+      <div class="pedals">
+        <button data-key="s" aria-label="Brake">BRAKE</button>
+        <button data-key="w" aria-label="Accelerate">GO!</button>
+      </div>
+    </div>
+  </div>
+
+  <script type="module" src="racing.js"></script>
+</body>
+</html>

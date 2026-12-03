@@ -1,0 +1,148 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Zombie Survival | Ultimate Arcade</title>
+  <link rel="stylesheet" href="./zombies.css">
+  <script type="module" src="./zombies.js"></script>
+</head>
+<body>
+  <div id="game"></div>
+  <div class="vignette"></div>
+
+  <header class="topbar">
+    <a class="brand" href="../index.html">
+      <span class="brand-mark">U</span>
+      <span>ULTIMATE <b>ARCADE</b></span>
+    </a>
+    <div class="world-tag">WORLD 02 / ZOMBIE SURVIVAL</div>
+    <button id="shopButton" class="top-button">✦ SUPPLY SHOP</button>
+  </header>
+
+  <section class="hud">
+    <div class="hud-card">
+      <small>HEALTH</small>
+      <div id="hearts" class="hearts">♥ ♥ ♥</div>
+    </div>
+    <div class="hud-card">
+      <small>COINS</small>
+      <div class="hud-value">◈ <span id="coins">0</span></div>
+    </div>
+    <div class="hud-card">
+      <small>WAVE</small>
+      <div class="hud-value" id="wave">1</div>
+    </div>
+    <div class="hud-card">
+      <small>ZOMBIES LEFT</small>
+      <div class="hud-value" id="zombiesLeft">0</div>
+    </div>
+    <div class="hud-card weapon-card">
+      <small>BLASTER</small>
+      <div class="hud-value" id="ammo">LOCKED</div>
+    </div>
+  </section>
+
+  <section id="eventBar" class="event-bar normal-event">
+    <span id="eventName">NORMAL PHASE</span>
+    <strong id="eventTimer">02:00</strong>
+  </section>
+
+  <section class="mission">
+    <div class="mission-label">SURVIVAL OBJECTIVE</div>
+    Survive the waves. Collect coins. Build your shelter.
+    <div id="playerName" class="player-name">PLAYER</div>
+  </section>
+
+  <section id="selectionPanel" class="panel selection-panel">
+    <p class="eyebrow">WELCOME TO THE ISLAND</p>
+    <h2>CHOOSE YOUR SURVIVOR</h2>
+    <p class="selection-description">Choose a character or create your own.</p>
+
+    <div class="character-options">
+      <button class="character-card selected" data-character="Steve">
+        <span class="avatar steve-avatar">S</span>
+        <b>STEVE</b>
+        <small>The explorer</small>
+      </button>
+      <button class="character-card" data-character="Bob">
+        <span class="avatar bob-avatar">B</span>
+        <b>BOB</b>
+        <small>The adventurer</small>
+      </button>
+      <button class="character-card" data-character="Mia">
+        <span class="avatar mia-avatar">M</span>
+        <b>MIA</b>
+        <small>The scout</small>
+      </button>
+    </div>
+
+    <label class="custom-label" for="customName">OR CREATE YOUR OWN CHARACTER</label>
+    <input id="customName" maxlength="16" placeholder="Enter any character name">
+    <button id="startGame" class="main-button">ENTER THE ISLAND</button>
+  </section>
+
+  <section id="shopPanel" class="panel hidden">
+    <button class="close-button" id="closeShop">✕</button>
+    <p class="eyebrow">RESEARCH CAMP SUPPLIES</p>
+    <h2>SUPPLY SHOP</h2>
+    <p class="shop-coins">YOUR COINS: ◈ <span id="shopCoins">0</span></p>
+    <div class="shop-items">
+      <button class="shop-item" data-item="shield">
+        <span>🛡️</span><b>Bubble Shield</b>
+        <small>Blocks one zombie touch</small><strong>5 COINS</strong>
+      </button>
+      <button class="shop-item" data-item="pulse">
+        <span>✨</span><b>Energy Pulse</b>
+        <small>Pushes nearby zombies away</small><strong>10 COINS</strong>
+      </button>
+      <button class="shop-item" data-item="flash">
+        <span>🌟</span><b>Flash Burst</b>
+        <small>Stuns nearby zombies briefly</small><strong>15 COINS</strong>
+      </button>
+      <button class="shop-item" data-item="heart">
+        <span>💚</span><b>Extra Heart</b>
+        <small>Restores one life, up to 3</small><strong>20 COINS</strong>
+      </button>
+    </div>
+    <p class="shop-note">Press SPACE to activate your equipped ability.</p>
+  </section>
+
+  <section id="gameOver" class="panel game-over hidden">
+    <p class="eyebrow">EXPEDITION COMPLETE</p>
+    <h2>CAMP OVERRUN</h2>
+    <p>Your expedition has ended.</p>
+    <p class="final-score">WAVE REACHED: <span id="finalWave">1</span></p>
+    <p class="final-score">COINS COLLECTED: <span id="finalCoins">0</span></p>
+    <button id="restartButton" class="main-button">TRY AGAIN</button>
+    <a href="../index.html" class="back-link">RETURN TO LOBBY</a>
+  </section>
+
+  <div id="toast" class="toast"></div>
+
+  <div class="controls-help">
+    <span>W A S D / ARROWS — MOVE</span>
+    <span>SHIFT — SPRINT</span>
+    <span>SPACE — ABILITY</span>
+    <span>F / CLICK — FIRE</span>
+    <span>E — BUILD / ENTER / EXIT</span>
+  </div>
+
+  <div class="mobile-controls">
+    <div class="d-pad">
+      <button data-move="up">▲</button>
+      <div>
+        <button data-move="left">◀</button>
+        <button data-move="down">▼</button>
+        <button data-move="right">▶</button>
+      </div>
+    </div>
+    <div class="action-pad">
+      <button id="mobileAbility">✦</button>
+      <button id="mobileFire">FIRE</button>
+      <button id="mobileInteract">E</button>
+    </div>
+  </div>
+</body>
+</html>
